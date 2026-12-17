@@ -1,0 +1,74 @@
+#ludk-meme {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  width: min(320px, 42vw);
+  z-index: 10;
+  pointer-events: none;
+  border-radius: 14px;
+  box-shadow: 0 6px 24px #10243b40;
+}
+* { box-sizing: border-box }
+body { margin: 0; background: #f5f7fa; color: #17283b; font: 16px/1.5 "Segoe UI", sans-serif; font-variant-numeric: tabular-nums }
+header, .card, .table { background: white; border: 1px solid #dfe5ec }
+nav, main { width: min(1120px, 94%); margin: auto }
+nav, form, .tabs, .forms, .summary, .welcome { display: flex; align-items: center; gap: 12px }
+nav { min-height: 74px; gap: 24px; flex-wrap: wrap; padding: 12px 0 }
+nav form { margin-left: auto }
+a { color: #2251aa; text-decoration: none }
+nav a, .tabs a { color: #546478; font-weight: 600 }
+.active, a:hover { color: #114cca; text-decoration: underline; text-underline-offset: 7px }
+.brand { color: #142a42; font-size: 24px; letter-spacing: -1px; margin-right: 22px }
+i { display: inline-block; height: 15px; width: 6px; background: #2060df; box-shadow: 9px -5px #2060df, 18px -10px #2060df; margin-right: 26px; transform: skew(-12deg) }
+h1 { margin: 32px 0 22px; font-size: 36px; letter-spacing: -1px; line-height: 1.12 }
+h2 { margin: 28px 0 14px; font-size: 22px }
+p, small { color: #59697c }
+main { padding-bottom: 28px }
+small { display: block; font-size: 13px }
+.welcome { min-height: 68vh; justify-content: space-around; gap: 40px }
+.welcome section { max-width: 550px; font-size: 20px }
+.welcome small { color: #2251aa; font-weight: bold; letter-spacing: 1px }
+.welcome h1 { font-size: clamp(36px, 5vw, 58px); letter-spacing: -2px }
+.card, .summary, .table { border-radius: 16px }
+.card { padding: 32px; width: min(100%, 390px); flex-direction: column; align-items: stretch }
+.card h2 { margin-top: 0 }
+.card p { font-size: 14px; margin: 0 }
+.card input { width: 100%; margin-top: 6px }
+input, button { font: inherit; border-radius: 8px; padding: 9px 14px; min-width: 0 }
+input { background: white; border: 1px solid #b8c5d5 }
+input[type=number] { width: 76px }
+button { border: none; background: #1d53cb; color: white; font-weight: 600; cursor: pointer }
+button:hover { filter: brightness(.91) }
+.light { color: #1748ae; background: #eaf0ff }
+.sell, .error { color: #9e3149; background: #ffedf1 }
+.summary { background: #142d4a; padding: 26px; color: #bed0e6; gap: 24px }
+.summary div { flex: 1 }
+b { display: block; font-size: 26px; color: white }
+.gain { color: #79e0be }
+.loss { color: #ffa9b4 }
+.error, .success { padding: 14px; border-radius: 8px }
+.success, .me { background: #dcf6ef; color: #105941 }
+.table { overflow: auto }
+table { width: 100%; border-collapse: collapse; white-space: nowrap; text-align: left }
+td, th { padding: 14px 18px }
+td { border-top: 1px solid #e8ebf0 }
+th { color: #566578; font-size: 14px; font-weight: 600 }
+.tabs, .forms { flex-wrap: wrap; gap: 24px; margin-bottom: 24px }
+.ludk { background: white; border: 1px solid #dfe5ec; border-radius: 16px; padding: 24px; margin-top: 20px }
+.ludk h2 { margin: 6px 0 }
+.ludk form { flex-wrap: wrap; margin-bottom: 8px }
+.ludk output { font-weight: 600 }
+@media (max-width: 760px) {
+  .ludk { padding: 16px }
+  nav { gap: 14px; font-size: 14px }
+  nav form { width: 100%; justify-content: space-between }
+  .brand { margin-right: 0; font-size: 19px }
+  .summary, .welcome { flex-direction: column; align-items: stretch; gap: 12px }
+  .welcome { padding-top: 32px }
+  .card { width: 100%; padding: 22px }
+  .forms form { width: 100% }
+  .forms input { flex: 1 }
+  b { font-size: 22px }
+  td, th { padding: 12px }
+  main > p { font-size: 14px }
+}
