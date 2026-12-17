@@ -1,4 +1,3 @@
-from datetime import datetime, timedelta, timezone
 from secrets import token_urlsafe
 from threading import BoundedSemaphore, Thread
 from time import sleep, time
@@ -12,7 +11,6 @@ from fastapi.templating import Jinja2Templates
 
 from db import ROOT, database, init_db
 from moex import update
-from saving_stat import save_day
 from classes import User, Portfolio, League, ranking
 
 init_db()
@@ -178,17 +176,9 @@ def league(request: Request, name: str = Form(""), code: str = Form("")):
 
 
 def refresh():
-    moscow = timezone(timedelta(hours=3))
-    last_day = None
     while True:
         try:
             update()
-            now = datetime.now(moscow)
-            if now.hour == 23 and now.minute >= 50 and last_day != now.date():
-                with database() as db:
-                    db.execute("BEGIN IMMEDIATE")
-                    save_day(db, now.date().isoformat())
-                last_day = now.date()
         except Exception as error:
             print("Ошибка обновления:", error)
         sleep(60)
