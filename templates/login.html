@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="welcome">
+  <section>
+    <small>ТРЕНАЖЁР &nbsp; / &nbsp; МОСКОВСКАЯ БИРЖА</small>
+    <h1>Собери свой<br>первый портфель</h1>
+    <p>На старте у тебя <strong>1 000 000</strong> виртуальной валюты. Покупай акции по котировкам MOEX и сравнивай результаты.</p>
+  </section>
+  <form class="card" method="post" action="/auth">
+    <h2>Вход на биржу</h2>
+    <label>Логин<input name="name" autocomplete="username" maxlength="24" required></label>
+    <label>Пароль<input type="password" name="password" autocomplete="current-password" maxlength="128" required></label>
+    <button name="action" value="login">Войти</button>
+    <button class="light" name="action" value="register">Создать аккаунт</button>
+    <p>Для регистрации придумай логин (2–12 символов) и пароль (8–16 символов).</p>
+  </form>
+</div>
+{% endblock %}

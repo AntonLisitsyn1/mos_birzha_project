@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Лудобиржа</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <nav>
+    <a class="brand" href="/"><i></i>Лудобиржа</a>
+    {% if p %}
+      {% for url, text in [('/', 'Рынок'), ('/portfolio', 'Портфель'), ('/rating', 'Рейтинг')] %}
+        <a href="{{ url }}" class="{{ 'active' if path == url }}">{{ text }}</a>
+      {% endfor %}
+      <form method="post" action="/logout">{{ p.user.name }} <button class="light">Выйти</button></form>
+    {% endif %}
+  </nav>
+</header>
+<main>
+  {% if error %}<p role="alert" class="error">{{ error }}</p>{% endif %}
+  {% if message %}<p role="status" class="success">{{ message }}</p>{% endif %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

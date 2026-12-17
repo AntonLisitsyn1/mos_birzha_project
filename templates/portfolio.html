@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Портфель</h1>
+{% include "summary.html" %}
+<h2>Мои акции</h2>
+{% if p.quantities %}
+<div class="table"><table>
+  <tr><th>Акция</th><th>Количество</th><th>Средняя цена продажи</th><th>Стоимость</th></tr>
+  {% for ticker, q in p.quantities.items() %}
+    {% set s = p.stocks[ticker] %}
+    {% set price = s.execution_price(-q) %}
+    <tr><td><strong>{{ ticker }}</strong><small>{{ s.name }}</small></td><td>{{ q }} шт.</td>
+      <td>{{ price|money }}</td><td>{{ (price * q)|money }}</td></tr>
+  {% endfor %}
+</table></div>
+{% else %}
+<p>В портфеле пока только деньги. <a href="/">Перейти к акциям →</a></p>
+{% endif %}
+<h2>Последние 20 сделок</h2>
+{% if trades %}
+<div class="table"><table>
+  <tr><th>Дата и время, МСК</th><th>Сделка</th><th>Акция</th><th>Штук</th><th>Цена</th><th>Сумма</th></tr>
+  {% for t in trades %}
+    <tr><td>{{ t.created }}</td><td>{{ 'Покупка' if t.quantity > 0 else 'Продажа' }}</td>
+      <td>{{ t.ticker }}</td><td>{{ t.quantity|abs }}</td><td>{{ t.price|money }}</td>
+      <td>{{ (t.quantity * t.price)|abs|money }}</td></tr>
+  {% endfor %}
+</table></div>
+{% else %}<p>Сделок пока нет.</p>{% endif %}
+{% endblock %}

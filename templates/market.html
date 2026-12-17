@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% macro trade_form(stock) %}
+<form method="post" action="/trade"
+      {% if stock.source == 'GAME' %}id="ludk" data-held="{{ p.quantities.get(stock.ticker, 0) }}" data-step="{{ stock.step }}"{% endif %}>
+  <input type="hidden" name="ticker" value="{{ stock.ticker }}">
+  <input type="hidden" name="price" value="{{ stock.price }}">
+  <input type="hidden" name="lot" value="{{ stock.lot }}">
+  <input type="number" aria-label="Лоты {{ stock.ticker }}" name="lots" min="1" max="999999999" value="1" required>
+  <button name="side" value="buy">Купить</button>
+  <button name="side" value="sell" class="sell">Продать</button>
+</form>
+{% endmacro %}
+{% block content %}
+<h1>Рынок акций</h1>
+{% include "summary.html" %}
+{% set s = p.stocks['LUDK'] %}
+<section class="ludk">
+  <div>
+    <small>LUDK</small>
+    <h2>{{ s.name }} · {{ s.price|money }}</h2>
+    <p>Покупка поднимает курс на 1 ₽ за штуку, продажа снижает на 1 ₽.
+    Сделка проходит по средней цене между началом и концом заявки.</p>
+    {{ trade_form(s) }}
+    <small>У тебя {{ p.quantities.get('LUDK', 0) }} шт. · 1 лот = 1 акция</small>
+    <output id="estimate" for="ludk"></output>
+  </div>
+</section>
+{% if show_ludk %}
+<img id="ludk-meme" src="/static/ludk.png" alt="" hidden>
+{% endif %}
+<script src="/static/ludk.js?v=2"></script>
+<section id="moex">
+<h2>Акции Мосбиржи</h2>
+<small>MOEX</small>
+{% if p.stocks|length > 1 %}
+<div class="table">
+<table>
+  <tr><th>Акция</th><th>Цена за шт.</th><th>Один лот</th><th>У тебя</th><th>Лоты</th></tr>
+  {% for s in p.stocks.values() if s.ticker != 'LUDK' %}
+  <tr>
+    <td><strong>{{ s.ticker }}</strong><small>{{ s.name }}</small></td>
+    <td>{{ s.price|money }}<small>{{ s.updated }} МСК</small>
+      {% if s.source == "PREVPRICE" %}<small>Предыдущая цена</small>{% endif %}</td>
+    <td>{{ s.lot_price|money }}<small>{{ s.lot }} шт.</small></td>
+    <td>{{ p.quantities.get(s.ticker, 0) }} шт.</td>
+    <td>{{ trade_form(s) }}</td>
+  </tr>
+  {% endfor %}
+</table>
+</div>
+{% else %}
+<p class="card">Котировки ещё не загружены. Запусти <code>python moex.py</code> и обнови страницу.</p>
+{% endif %}
+</section>
+{% endblock %}

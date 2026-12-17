@@ -1,0 +1,5 @@
+<div class="summary">
+  <div>Стоимость портфеля<b>{{ p.total|money }}</b></div>
+  <div>Свободные деньги<b>{{ p.user.cash|money }}</b></div>
+  <div>С начала игры<b class="{{ 'loss' if p.performance < 0 else 'gain' }}">{{ '%+.3f'|format(p.performance) }} %</b></div>
+</div>

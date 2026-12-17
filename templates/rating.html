@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Рейтинг</h1>
+<div class="tabs">
+  <a class="{{ 'active' if not code }}" href="/rating">Все игроки</a>
+  {% for league in leagues %}
+    <a class="{{ 'active' if code == league.code }}" href="/rating?code={{ league.code }}">{{ league.name }}</a>
+  {% endfor %}
+</div>
+{% if code %}<p>Код приглашения <strong>{{ code }}</strong></p>{% endif %}
+<div class="table"><table>
+  <tr><th>Место</th><th>Игрок</th><th>Стоимость портфеля</th>
+    <th><a href="/rating?code={{ code }}">Доходность {{ '↓' if not by_risk }}</a></th>
+    <th><a href="/rating?code={{ code }}&amp;sort=sharp">Доходность / риск {{ '↓' if by_risk }}</a></th></tr>
+  {% for player in players %}
+    <tr class="{{ 'me' if p.user.id == player.user.id }}"><td>{{ '—' if by_risk and player.sharp is none else loop.index }}</td>
+      <td>{{ player.user.name }}{% if p.user.id == player.user.id %} · ты{% endif %}</td>
+      <td>{{ player.total|money }}</td><td>{{ '%+.3f'|format(player.performance) }} %</td>
+      <td>{{ '%.3f'|format(player.sharp) if player.sharp is not none else '—' }}</td></tr>
+  {% endfor %}
+</table></div>
+<p>Нажми на заголовок, чтобы отсортировать рейтинг. «Доходность / риск» показывает среднюю дневную доходность на единицу риска. Показатель обновляется вечером. Прочерк означает, что пока меньше трёх оценок портфеля или доходность не менялась.</p>
+<h2>Лиги</h2>
+<div class="forms">
+  <form method="post" action="/league"><input name="name" placeholder="Название лиги" maxlength="20" required><button>Создать</button></form>
+  <form method="post" action="/league"><input name="code" placeholder="Код приглашения" required><button>Вступить</button></form>
+</div>
+{% endblock %}
